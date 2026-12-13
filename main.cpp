@@ -1,11 +1,3 @@
-/******************************************************************************
-
-                              Online C++ Compiler.
-               Code, Compile, Run and Debug C++ program online.
-Write your code in this editor and press "Run" button to compile and execute it.
-
-*******************************************************************************/
-
 #include <iostream>
 using namespace std;
 
@@ -56,7 +48,13 @@ public:
 		// set new node to last nodes ptr->next
 		newNode->next = temp->next;
 		temp->next = newNode;
-		// head -> n2 -> n3 -> NEWNODE -> n4 -> null
+		newNode->previous = temp;
+		
+		temp = temp->next;
+		temp->previous = newNode;
+
+
+		// desire: head -> n2 -> n3 -> NEWNODE -> n4 -> null
 		// before: n3.next = n4
 		// after: n3.next = NEWNODE, NEWNODE.next = n4
 		cout << "new node " << value << " inserted at index: " << index << endl;
@@ -79,7 +77,7 @@ public:
 		while (temp->next != tail) {
 			temp = temp->next;
 		}
-		cout << "deleting tail: " << temp->data << endl;
+		cout << "deleting tail: " << temp->next->data << endl;
 		delete tail;
 		temp->next = nullptr;
 		tail = temp;
@@ -97,8 +95,13 @@ public:
 			}
 		}
 		Node* saveState = temp->next;
-		temp->next = temp->next->next;
-
+		Node* nextNode = temp->next->next;
+		temp->next = nextNode;
+		
+		if (nextNode != nullptr){
+		    nextNode->previous = temp;
+		}
+		
 		cout << "deleting value: " << saveState->data << "(i=" << index << ")" << endl;
 		delete saveState;
 		display();
